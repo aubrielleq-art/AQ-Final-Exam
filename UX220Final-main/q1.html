@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+      <meta charset="UTF-8">
+      <meta name="viewport" content="width=device-width, initial-scale=1.0"> 
+  <title> Post Action Attribute </title>
+  </head>
+
+  <body> 
+    <header>
+      <h1> Post action Attribute </h1>
+    </header>
+    
+    <main> 
+      <section aria-labelledby="local-action">
+        <h2 id="local-action"> http://localhost:3002/send/</h2>
+
+        <p> This form uses the <strong>POST</strong> method to send data to a server running on port 3002 of the visitor's own computer. Generally, it will not work when hosted on Github pages because local host refers to the each visitor's device, not the developer's computer or Github pages. Unless the visitor has a compatible local server running at this address, there is no endpoint to recieve the submission. The HTTP adress may also trigger browser security warnings. </p>
+      </section>
+
+        <section aria-labelledby="remote-action">
+          <h2 id="remote-action">https://dry-bayou-18746.herokuapp.com/send/</h2>
+
+          <p> This form also uses <strong>POST</strong>, but sends its data to a <strong>remote HTTPS server</strong> rather than a local host. It can work with the Github Pages site because a static page can submit a form to an external server. It should be noted that it will only work if the <strong> Heroku</strong> app is still online, its "send" endpoint exists, and it accepts the submitted data. Githu pages itself will not process the POST submission. </p>
+        </section>
+    </main>
+    
+    <footer> 
+      <p> Comparision of form action attributes for Github Pages </p>
+    </footer>
+    
+  </body>
+</html>
