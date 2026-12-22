@@ -1,35 +1,77 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Magic 8 Ball</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;700&display=swap" rel="stylesheet">
+
     <style>
+        body {
+            font-family: Arial, sans-serif;
+            padding: 2rem;
+        }
+
+        input {
+            padding: 0.6rem;
+            font-size: 1rem;
+        }
+
+        input::placeholder {
+            color: #888;
+        }
+
+        #answer {
+            color: red;
+            font-size: 2rem;
+            font-family: 'Caveat', cursive;
+            min-height: 2.5rem;
+        }
     </style>
 </head>
 
 <body>
-    <h1>The magic 8 ball</h1>
-    <input /><br />
-    <x-magic />
-    <script>
-        class Magic8Ball extends HTMLElement{
-            connectedCallback(){
-                this.innerHTML = 
-`
-    <button id="question">Ask</button>
-    <p id="answer"></p>
-`
-                this.button = document.querySelector("#question");
-                this.button.addEventListener("click", ()=>{
-                    const answer = document.querySelector("#answer");
-                    const aAnswers=["yes", "definitely", "no"];
-                    const nAnswer = Math.floor(Math.random() * aAnswers.length);
-                    answer.innerHTML = aAnswers[nAnswer];
-                })
-            }
-        }
+    <main>
+        <h1>Magic 8 Ball</h1>
 
-        customElements.define("x-magic", Magic8Ball);
+        <form id="magic-form">
+            <label for="question">Your question</label>
+
+            <input
+                id="question"
+                type="text"
+                placeholder="ask me anything"
+                required
+            >
+
+            <button type="submit">Ask</button>
+        </form>
+
+        <p id="answer" role="status" aria-live="polite"></p>
+    </main>
+
+    <script>
+        const responses = [
+            'It is certain.',
+            'Ask again later.',
+            'Without a doubt.',
+            'My reply is no.',
+            'Signs point to yes.',
+            'Cannot predict now.',
+            'Very doubtful.',
+            'Most likely.'
+        ];
+
+        document.getElementById('magic-form')
+            .addEventListener('submit', function(event) {
+                event.preventDefault();
+
+                document.getElementById('answer').textContent =
+                    responses[Math.floor(Math.random() * responses.length)];
+            });
     </script>
 </body>
-
 </html>
